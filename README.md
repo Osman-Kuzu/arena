@@ -10,7 +10,9 @@ gcc -std=c11 -Wall -Wextra -Werror arena.c -o arena.exe && arena.exe
 used: 9 value: 42
 ```
 
-The command exits successfully when the input passes the check.
+## How it works
+
+`Arena` owns a byte buffer and advances a `used` cursor for each allocation. `arena_alloc` returns the next contiguous region when enough space remains and returns `NULL` when the request would exceed the buffer. The example stores an integer and a five-byte region in a 16-byte arena, then prints the bytes consumed and the integer value.
 
 ```
 gcc -std=c11 -Wall -Wextra -Werror -DTOOL_NO_MAIN arena.c test_arena.c -o test_arena.exe
@@ -19,4 +21,4 @@ test_arena.exe
 
 No third-party libraries are used.
 
-What is not built yet is in [ROADMAP.md](ROADMAP.md): alignment, reset checkpoints, and optional growable backing storage.
+Further work is tracked in [ROADMAP.md](ROADMAP.md).
